@@ -1,0 +1,505 @@
+                                 Kubernetes In One Shot | 3 Live DevOps Projects | Beginners to Advanced
+								 
+
+👉 in goole in 2014 innovaction kubernetes 
+
+Orcastraction means [ how the pods are comminicating each other , when should autoscale, when should restart Automatically  ] 
+
+CNCF [ Cloud Native computing Foundation ] - [ kubernetes , Argocd , Helm ] 
+
+🤷 why we need kubernetes ? 
+
+we have manly 2 things 1. monolith ||| 2 microservices
+
+1. monolith means all the application repo in single code ==> if you have any update or some patch work we need to stop all sevices 
+ex: fss 
+
+2. microservice means all the application divided into small parts [ search , add to card , save , payment page .....] 
+❗❗❗if have need to do any update on services , we can do only on particular will impacted not all 
+
+
+
+
+Kubernetes Architecture ❗❗
+have you ever Absrove the docker conatiner image ==> it carry's conatiner in ocean 
+kubernetes symbol ==> to drive the ship 
+
+in gen v added Kubernetes Architecture check out 
+
+🔥 1 node =  one server 
+😈 multi node =  cluster (multiple cluster ) 
+
+Note :  in kubernetes  you need to manager mutiple( 2 )  cluster in real time 
+
+1. in kubernetes master node [  in which real time example : company headquators they don't do work  ] 
+
+2. in kubernetes worker node [ in here we will actual work here ]     
+
+
+2. in worker node [ docker container are running  ] 
+
+1. in master node [ this docker container assigned to worker node  to run this  conatiner ] 
+
+
+❗API SERVER  :   API SERVER [ TEAM LEAD ]  
+is  server or services [ commimication gateway ] [  API : Application programable interface ] 
+note : if you want to talk with any server through API only we will coomicate 
+if you want to talk with kubernetes you can't through api server only you can commimicate [ most important to commimicate with cluster ] 
+
+_____________________+++++++++++++++++++++++
+
+❗ scheduler : like HR [ hiring ] 
+scheduler is the service [ your conatiner assign  to worker node ] 
+real time example : you want to create database conatiner  scheduler tell's to API SERVER , i will scheduler coantiner or pods to worker nodes ] 
+scheduler are the responsible to run the pods ==> 🔥 inside of pod docker conatiner is run's 
+
+_____________________+++++++++++++++++++++++
+
+❗ETCD 
+complete kubernetes pods and conatiner data avaible here and stored 
+i twill follow key <==> value pair format 
+
+_____________________+++++++++++++++++++++++
+
+❗Controller Manager 
+it will controll [ worker nodes, cluster , pods, container's .....]  
+it will check node's (worker node is running or not pod is runnings or not , container is properlly working or not ) cluster , master all services are running fine 
+or not 
+
+
+😺 Over view :
+
+master Node [ inside master Node ] 
+1. API SERVER --> i twill commimicate with all 
+2. scheduler --> [ pods--> inside that conatiner it will scheduler it ] 
+3.ETCD  -->  all the data container , pods , cluster data stroed 
+4. Controller Manager --> check pods , conatiner , cluster , master node and worker node is working fine or not check's and it will control it 
+note : this is about master node 
+
+we have seen master and now ww will see worker node's aslo 
+
+🐉 Actally worker Node's there is also some service's also running let's check 
+
+here is also one manger in which check the you are coming to office on time or not , task is properly done or not , working properly or not check's 
+
+kubelect  is like manager --> in a worker node' level it's work's node only 
+note : Controller Manager : complate cluster level it's work 
+
+kubelect --> it will check pod is running perfectly working or not 
+
+if pod is working fine it will tell's kubelect tell's --> API SERVER --> Controller Manager --> 1. scheduler  || 2. ETCD 
+
+🐧 Note : you can;t Acess pods it is isolated 
+
+Q) then how to Acess Pods ? 
+Ans) TO Acess pod's from the out side we have Service Proxy or kube proxy 
+
+user --> services proxy -->api server --> kubelect [ inside the pod in thw worker node we can Acess ] 
+
+🦧🦧🦧🦧🦧🦧🦧🦧🦧🦧
+Q) how the Master Node will commimicate with worker Node ?
+Ans) conatiner Network interface(CNI) --> BY THIS ONLY WORKER NODE CAN COMMNICATE WITH MASTER NODE 
+
+
+🦍🦍🦍
+kubectl is like Director 
+kubectl is controller in which commimicate with api server to all service's to check  the all the details like 
+how pods are running , conatiner is run's , cluster deetails all the things 
+
+
+Q) How many ways we can create kubernetes cluster ?
+ans) 
+1.kubeadm --> create mutiple ec2 instance in  2 of them install kubeadm and [ combine them into single cluster ]  -- more cost because 2 or more t3 medium need to installed 
+2. minikube (local or single ec2 we can run)
+3.KIND Cluster --> kubernetes in Docker 
+4.EKS --> Elastic kubernetes services
+5.AKS -->Azure kubernetes saervice's 
+6. GKE --> Google kubernetes Engine 
+
+with aws creste eks cluster 
+
+lunch ec2 --> ubuntu --> t2.medium -->RSA & PEM KEY ] - 30GB Stroage 
+
+select --> connect -->shh clinet [ you can see Example (copy ) --> open powershell --> go whre is the key is downlaoded --> chmod 400 key-name.pem --> path  (paste here ) 
+
+git hub Link :  https://github.com/Suresh5992/kubestarter/tree/main/kind-cluster 
+
+install.sh --> run on ec2 server 
+
+🦧from this we have installed Kind and kubectl is installed 
+
+To run kind we need Docker ASLO 
+
+sudo apt-get update 
+
+sudo apt-get install docker.io 
+
+docker ps --> permission Denied 
+
+sudo usermod -aG docker $USER &&newgrp docker 
+usermod --> current user  --> check whoami(ubuntu)  
+-aG --> Docker Group 
+$USER --> current user 
+&&newgrp docker 
+
+docker , kind , kubeclt is indstalled from script in single ec2 server 
+
+docker --version  || kubectl   || kind --version 
+
+
+we need total four nodes 1 master node and 3 is worker nodes 
+
+
+yaml small into 
+
+yaml is always in key values pair format 
+
+key : value 
+
+name : suresh
+
+Details : 
+  - suresh
+  - SRE       [ list is list foramtion] 
+  - hyderabad 
+
+we have object also inside that we can creste mutiple key value pair 
+
+info :    -->object 
+  name : shubham
+  age:  28
+  channel: trainwithshubham
+  jobs :
+    - remote
+	- yutube
+	- live stream
+	
+Note : master yaml complate code in kubernetes in yaml 
+
+we need to create cluster configration 
+
+mkdir kind-cluster   --> cd kind-cluster --> creste vim config.yml
+
+kind: Cluster --> to create cluster type file 
+this file we need to give to api server 
+apiVersion : kind.x-k8.io/v1alpha4 --> from chrome api version got and it is normal to check in chrome this 
+
+we are creating kubernetes cluster , we also need nodes 
+
+Note : we need mutiple nodes in yaml mutiple mean slist format 
+
+nodes: 
+- role: control-plane   --> master node is also called control plane 
+  image : kindest/node:v1.31.2
+- role: worker    --> worker node 
+  image: kindest/node:v1.31.2
+- role: worker 
+  image: kindest/node:v1.31.2
+- role: worker 
+  image: kindest/node:v1.31.2
+  extraportMapping:
+  - containerPort: 80      [ container port 80 map with host port 80 ]  PORT 80 ==> HTTP 
+    hostPort: 80 
+	protocol :TCP	
+  - containerPort: 443     [ container port 443 map with host port 443 ]  PORT 443 ==> HTTPS
+    hostPort: 443 
+	protocol :TCP
+save it 
+we are using kubernetes in docker --> so we need image 
+
+Note :  your cluster is running inside of docker conatiner  -- ec2 port number is different we need to map the ports 
+This cluster 2 ports are enabled 
+
+kind create cluster --name=tws-cluster --config=config.yaml   (enter)
+telling to kind creste clsuter 
+config --> we have cluster file we tell's to kind aswell 
+
+
+kind installed process 
+1.ensuring node image 
+2.preparing node in box image [  4 nodes] 
+3....
+4.start conreolling plane 
+5.installing CNI (stroage ETCD) 
+6. joining worker nodes [ all the worker nodes are joined in master node ] 
+
+kubectl get nodes    ==> check how many master node and worker node is running 
+
+
+PS C:\Users\USER\kubernetes-one-video\kind-cluster> kubectl get nodes
+NAME                        STATUS   ROLES           AGE     VERSION
+tws-cluster-control-plane   Ready    control-plane   2m17s   v1.31.2
+tws-cluster-worker          Ready    <none>          112s    v1.31.2
+tws-cluster-worker2         Ready    <none>          113s    v1.31.2
+tws-cluster-worker3         Ready    <none>          112s    v1.31.2
+PS C:\Users\USER\kubernetes-one-video\kind-cluster>
+
+
+Note :  we have 3 worker nodes and 1 control-plane [ installed in minikube] 
+3 worker nodes --> in worker nodes kubeclt  service proxy like that we have installed 3 workers in that in 3 of them 
+
+-->  sudo systemctl enable --now docker    [ when ever you restart the pc docker also restart] 
+
+
+
+PS C:\Users\USER\kubernetes-one-video\kind-cluster> kubectl config use-context kind-tws-cluster
+Switched to context "kind-tws-cluster".
+
+
+Kubeadm --> mutliple ec2 meachine we need install and add master nad worker nodes to them  
+
+in master node --> kubeadm is must installed  [  init (install)  ] 
+
+First we need to run docker container 
+1. docker conatiner --> and we will run in pod 
+
+note : in one pod one or more conatiner can run 
+
+for Autoscale , Autoheal we need Deployment 
+
+pod --> deployment --> service ( to access globally )
+
+💃💃💃💃💃💃	overview --> container --> pod --> deployment --> service --> [ as a user we can Acess ] 
+
+just example with this process we can nginx application , now i want to run mysql also in this conainer it is very defecult to track the deployment which is running 
+
+for that we will create namespace to seperate  it is very use full to seperate two deployments 
+
+--> kubectl get namespace   (or ) kubectl get ns 
+1.default             --> no namespace name it's defult 
+2.kube-node-lease    -- >  when ever nodes is created that realted inforamtion go into kube-node-lease
+3.kube-public        -- >  outside public service which is Acess Dettails avaible hare      
+4.kube-system        -- >   system level details   (ignore)
+5.local-path-storage -- >  local pods running    (ignore)
+
+-->  kubectl get pods -n kube-system
+
+so we are creating namespace nginx (name )
+
+-->kubectl create ns nginx 
+we will create  pod --> deployment --> service ( to access globally )
+--> kubectl run nginx --image=nginx
+pod/nginx created  [ in docker we use run commands came here we are using ]  
+
+--> kubectl delete pod nginx
+
+
+--> 	 kubectl run nginx --image=nginx -n nginx
+pod/nginx created 
+
+--> kubectl get pods -n nginx
+
+--> kubectl delete pod nginx -n nginx
+pod "nginx" deleted
+
+we will create pod's using yaml files (manifest)
+
+mkdir nginx  -->  create yaml file [namespace , pods, deployment , services] single file 
+
+To create namespace yaml file :
+
+kind: Namespace                          #key value pair 
+apiVersion: v1                           #key value pair  v1 kubernetes is latest 
+metadata:                                #we need to provide inforamtion metadata is object 
+  name: nginx                            # Namespace name 
+  
+--> kubectl apply -f namespace.yaml     [ notes :  api server --> apply into cluster ] 
+
+kubectl get ns
+______________________________________________________
+now we will create a pod with yaml 
+
+apiVersion: v1             #key value pair  v1 kubernetes is latest 
+kind: Pod                  #key value pair 
+metadata:                  #we need to provide inforamtion metadata is object
+  name: nginx-pod          # Pod name
+  namespace: nginx         # Creating in nginx namespace
+spec:
+  containers:                # multiple conatiner we can create 
+  - name: nginx             # for the conatiner we need to give a name for that every conatiner has image --> that image has name 
+    image: nginx:latest    # Container image
+    ports:
+    - containerPort: 80    # Container ports
+
+👉🏻👉🏻👉🏻👉🏻-->kubectl apply -f .\nginx-pod.yaml 
+👉🏻👉🏻👉🏻👉🏻-->kubectl get pods   [ you can't see beacuse we given namespce name it is not a defult one  ] 
+
+👉🏻👉🏻👉🏻👉🏻👉🏻--> kubectl get pods -n nginx
+
+
+if you want to go inside shell 
+
+--> kubectl exec -it nginx-pod -n nginx -- bash    [ exec -it interactive terminal ] 
+--> curl 127.0.0.1 [ you can see welcome to nginx ] 
+-->exit
+___________________________________________________________
+
+Debugging :
+
+kubectl describe pod/nginx-pod -n nginx     [  pod name :  nginx-pod ] 
+
+👍🏻👍🏻👍🏻👍🏻with this commands you know and learn that deafult-scheduler how the images send to api server
+👍🏻👍🏻👍🏻👍🏻from aspi server to kubectl how images pulled and working it will explain 
+
+👩🏻‍🦼‍➡️ Note : creating pod is every one can do , what we need to do addtinal [  this pod scaliblity ]  -- we go with Deployment 
+
+
+_____________________
+Deployment :
+
+before deployment we need to understand replica control
+
+💃 Note : for only one 1 pod we can't give complate trafic ( we need to create replica) 
+1.Replica Controller --> mange the pod (replication control) --> you need 2 pods 2 replica like that 
+
+
+Replica Set : we have pod templete --> we need nginx --> 4 replica this is called Replica set 
+
+StatefulSet : here how many replica's we given i will maintain in numbers foramt [ 0 1 2 3 4  ]  -->  pods
+
+
+🏄🏻🏄🏻🏄🏻Deploymet: deployment and replica set mostly same  --> deployment will give rolling updates 
+rolling updates means [ we have created 4 pods running ( red)  --> we have changed the pod image ( yellow) then each of them with the 
+deployment it will change one by one [ 0 yellow 1 red 2 red ....  one one it will change's it is the Differents] 
+
+Note : one pod is running [ nginx] we need to create 2 replica --> deployment should understnd the this pod 
+for that we will use label --> like nginx pod (or) app nginx 
+to select that pod --> we need one selector also pod to -->  understand deployment 
+
+each and every pod we need to give labels app-nginx   || in deployment select name give as app-nginx  [  it will match both of them ] 
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment        # Deployment name (lowercase recommended)
+  namespace: nginx
+spec:
+  replicas: 2                   # Number of pod replicas
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:                   # Pod template metadata
+      labels:
+        app: nginx
+    spec:                       # Pod spec
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+
+
+
+spec:
+---
+--
+selector:
+app: nginx --> any pod match the label nginx select that tell to selector  [ we need to find label] in which label = nginx 
+template:  po.yaml same thing we given label == nginx 
+
+we have some spec of pods 
+latest image
+port : 80 it should run like that 
+
+--> before running deployment yaml 
+--> kubectl get pods -n nginx
+
+--> kubectl delete -f pod.yaml 
+
+
+--> kubectl apply -f nginx-deployment.yaml 
+
+--> kubectl get deployment -n nginx 
+
+--> kubectl get pods -n nginx 
+__________________________________________________________
+
+🧌🧌🧌🧌Sclae up :
+
+--> kubectl scale deployment/nginx-deployment -n nginx --replicas=5   --> /nginx-deployment deploymet name in deploymerny.yaml file given 
+
+--> kubectl get pods -n nginx 
+
+ now we don't need 5 replica 
+ 
+ --> kubectl scale deployment/nginx-deployment -n nginx --replicas=1
+ 
+ _____________________________________________________________
+Rolling update : 
+--> kubectl scale deployment/nginx-deployment -n nginx --replicas=5 
+--> kubectl get pods -n nginx -o wide 
+we will know that in which worker node it is running how many pods 
+NAME                                READY   STATUS    RESTARTS   AGE    IP           NODE                  NOMINATED NODE   READINESS GATES
+nginx-deployment-54b9c68f67-7cdcd   1/1     Running   0          7s     10.244.4.7   tws-cluster-worker    <none>           <none>
+nginx-deployment-54b9c68f67-8mf4f   1/1     Running   0          7s     10.244.1.4   tws-cluster-worker2   <none>           <none>
+nginx-deployment-54b9c68f67-p9fzm   1/1     Running   0          5m4s   10.244.3.3   tws-cluster-worker3   <none>           <none>
+nginx-deployment-54b9c68f67-rlh6h   1/1     Running   0          7s     10.244.4.6   tws-cluster-worker    <none>           <none>
+nginx-deployment-54b9c68f67-v2rsm   1/1     Running   0          7s     10.244.1.5   tws-cluster-worker2   <none>           <none>
+
+
+Note : this nginx is using latest version , we need to 1 back roll back version 
+
+chrome : nginx docker versions 
+
+1.27.3 version || 1.26.2  version   --> weneed to update in between this 2 nginx latest to back version's 
+
+
+--> kubectl set image deployment/nginx-deployment -n nginx nginx=nginx:1.27.3
+
+1.nginx --> namespace 
+2. nginx --> container name  
+3. nginx ==> image [ 1.27.3 ] 
+3.nginx-deployment --> deployment inside file we given name of deployment name this is 
+
+-->  kubectl get pods -n nginx
+
+
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-56d496645f-2ff2t   1/1     Running   0          26s
+nginx-deployment-56d496645f-2mlfv   1/1     Running   0          80s
+nginx-deployment-56d496645f-52c7g   1/1     Running   0          80s
+nginx-deployment-56d496645f-88tlf   1/1     Running   0          80s
+nginx-deployment-56d496645f-fp9k4   1/1     Running   0          26s
+
+
+-->  kubectl describe pod nginx-deployment-56d496645f-88tlf  -n nginx
+
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  2m14s  default-scheduler  Successfully assigned nginx/nginx-deployment-56d496645f-88tlf to tws-cluster-worker3
+  Normal  Pulling    2m13s  kubelet            Pulling image "nginx:1.27.3"
+  Normal  Pulled     79s    kubelet            Successfully pulled image "nginx:1.27.3" in 48.815s (48.815s including waiting). Image size: 72080405 bytes.
+  Normal  Created    79s    kubelet            Created container nginx
+  Normal  Started    78s    kubelet            Started container nginx
+
+Note : few pods are running nginx latest version , few pods which version is menstion that version pods are updating also same time 
+
+🧣🧣🧣🧣🧣🧣This is called as Rolling update [  zero down time ]  
+
+Deploymet :  scale pods, rolling updates , roll back we can do , latest images or particular image [ zero down time ]   [ more Flexable] 
+_______________________________________________________________________
+
+🌗🌗🌗🌗 Replica Set 
+
+--> kubectl delete -f .\nginx-deployment.yaml 
+--> cp .\nginx-deployment.yaml replicasets.yaml
+
+--> notepad replicasets.yaml 
+
+Replica set :  we can't do rolling updates , roll back  
+
+--> kubectl apply -f replicasets.yaml
+
+deploymet is advance  || replica replica the sets [ no rolling updates , roll back  , no scale] 
+
+____________________________________________________________________________
+
+
+
+
+
+
+ 
